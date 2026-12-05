@@ -1,0 +1,20 @@
+{
+  "network": "mechainTestnet",
+  "chainId": 400,
+  "contract": "MemoryRegistry",
+  "address": "0x11acF3ACC0dD03b1AfD2CCBAE2E0F75E23Da7bde",
+  "meAddress": "me1zxk08txqm5pmrt7jejaw9c8htc3a5777auq9gf",
+  "deployer": "0x15Ad2ee417Ed36A928A5C8bcc1E8A9746ceaf392",
+  "deployerMeAddress": "me1zkkjaeqha5m2j299ez7vr69fw3kw4uujdfxlym",
+  "txHash": "0xb1c73d117b00f1066824505400e81ede8ccd0122ed0859db02f7942d5bd9bdb7",
+  "cosmosTxHash": "0BA8C80F945F14926A073F79E28F51DA38D5E5BD8F13E7899AA131E43624B6B1",
+  "explorerUrl": "https://www.explorer-testnet.me/zh-TW/transactions/0BA8C80F945F14926A073F79E28F51DA38D5E5BD8F13E7899AA131E43624B6B1?netType=hub",
+  "blockNumber": 5684165,
+  "gasUsed": "592825",
+  "deployedAt": "2026-12-05T11:00:00.981Z",
+  "compiler": {
+    "solc": "0.8.24",
+    "evmVersion": "paris",
+    "optimizerRuns": 200
+  }
+}

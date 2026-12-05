@@ -1,0 +1,25 @@
+# 金鑰與私鑰：只放在各自的 .env，永遠不上傳
+.env
+.env.*
+!.env.example
+
+# 相依套件與編譯產物
+node_modules/
+contracts/artifacts/
+contracts/cache/
+contracts/coverage/
+contracts/coverage.json
+contracts/typechain-types/
+
+# Gateway 執行時資料（加密的記憶密文）
+gateway/data/
+
+# 本機工具設定與暫存
+.claude/
+gateway/.impeccable/hook.cache.json
+gateway/.impeccable/questions/
+gateway/.impeccable/review/
+
+# 系統檔
+.DS_Store
+Thumbs.db

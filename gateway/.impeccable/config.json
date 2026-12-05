@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-05T12:50:35.337Z",
+        "reason": "Claude decided (not user-confirmed): only hit is the .bib race-bib badge, whose flush top band is the direction contract's race-bib motif; finish reviewer did not flag it"
+      }
+    ]
+  }
+}

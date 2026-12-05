@@ -1,0 +1,38 @@
+{
+  "network": "mechainTestnet",
+  "contract": "0x11acF3ACC0dD03b1AfD2CCBAE2E0F75E23Da7bde",
+  "controller": "0x15Ad2ee417Ed36A928A5C8bcc1E8A9746ceaf392",
+  "agentB": "0x44416846338473d1237c4f0185f52eaB606c4EDf",
+  "identityLabel": "needle:demo:hackathon-001",
+  "identityId": "0xbc097e8cf4e1be87f926d70556996e92ef9b6688205cea16c1efde180272393a",
+  "version": 2,
+  "commitment": "0xafc32cae7ce259648ee2f7036b92087ea146394d8f18def01bc24c534c337169",
+  "integrityCheck": {
+    "original": true,
+    "tampered": false
+  },
+  "transactions": [
+    {
+      "step": "提交記憶版本 V2，承諾 0xafc32cae7ce259648ee2f7036b92087ea146394d8f18def01bc24c534c337169",
+      "txHash": "0x303992f95a03de213b60e90fb472a1d3c8b237e5ac591696c3ee01b68434c1ac",
+      "cosmosTxHash": "E763CE3203E45002E2B27DD745F9EAAA35DDA567884FBB1AAC8CF14FE55A7703",
+      "explorerUrl": "https://www.explorer-testnet.me/zh-TW/transactions/E763CE3203E45002E2B27DD745F9EAAA35DDA567884FBB1AAC8CF14FE55A7703?netType=hub",
+      "block": 5684258
+    },
+    {
+      "step": "授權 Agent B 讀取（不過期）",
+      "txHash": "0xb11deb9a15b39c89a75d22708933fa5d1273a88249c136be5e95961d41f12c04",
+      "cosmosTxHash": "7BD60175CCD19C62579391F488E9080CB763D2A9CC741C554AF970BB52158CB5",
+      "explorerUrl": "https://www.explorer-testnet.me/zh-TW/transactions/7BD60175CCD19C62579391F488E9080CB763D2A9CC741C554AF970BB52158CB5?netType=hub",
+      "block": 5684259
+    },
+    {
+      "step": "撤銷 Agent B 讀取權限",
+      "txHash": "0xc4beef1869c495a97a3cdcfa436b04a9ff692c355e14ec3c8afec8b170801bfd",
+      "cosmosTxHash": "021257A4D56CD2F7378AD8E013D20C91296196BBCC43DC09580370B7D80F45D5",
+      "explorerUrl": "https://www.explorer-testnet.me/zh-TW/transactions/021257A4D56CD2F7378AD8E013D20C91296196BBCC43DC09580370B7D80F45D5?netType=hub",
+      "block": 5684260
+    }
+  ],
+  "ranAt": "2026-12-05T11:07:49.112Z"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "needle-ai-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NEEDLE AI MemoryRegistry on ME Network EVM testnet",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "account": "hardhat run scripts/account.js --network mechainTestnet",
+    "simulate": "hardhat run scripts/simulate.js --network mechainTestnet",
+    "deploy": "hardhat run scripts/deploy.js --network mechainTestnet",
+    "demo": "hardhat run scripts/demo-flow.js --network mechainTestnet"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "bech32": "^2.0.0",
+    "dotenv": "^16.6.1",
+    "hardhat": "^2.30.0"
+  }
+}

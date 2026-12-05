@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: NEEDLE AI",
+  "extensions": {
+    "colorMeta": {
+      "tartan": { "role": "primary", "displayName": "Tartan Track Red", "canonical": "#b5432d", "tonalRamp": ["#3a160e", "#5f2216", "#8f321f", "#b5432d", "#cf6b55", "#e39a8a", "#f0c6bc", "#f9ebe7"] },
+      "tartan-deep": { "role": "primary", "displayName": "Deep Tartan", "canonical": "#8f321f", "tonalRamp": ["#2e120b", "#4d1d12", "#6c2718", "#8f321f", "#b0503b", "#cf826f", "#e7b8ac", "#f7e6e1"] },
+      "on-tartan": { "role": "primary", "displayName": "On Tartan", "canonical": "#ffffff", "tonalRamp": ["#3a3a3a", "#5c5c5c", "#808080", "#a3a3a3", "#c4c4c4", "#e0e0e0", "#f3f3f3", "#ffffff"] },
+      "on-tartan-2": { "role": "primary", "displayName": "On Tartan Secondary", "canonical": "#fbeae5", "tonalRamp": ["#3d2a25", "#614641", "#86655e", "#ab877f", "#cba89f", "#e5c9c1", "#f3ddd7", "#fbeae5"] },
+      "grass": { "role": "secondary", "displayName": "Infield Grass", "canonical": "#2e7a47", "tonalRamp": ["#0f2817", "#184026", "#225c36", "#2e7a47", "#4f9a66", "#80bb91", "#b6dabf", "#e2efe5"] },
+      "grass-tint": { "role": "secondary", "displayName": "Grass Tint", "canonical": "#e2efe5", "tonalRamp": ["#1d2a20", "#344a3a", "#4f6c56", "#6d8e74", "#8fb096", "#b4cfba", "#cfe2d4", "#e2efe5"] },
+      "zone": { "role": "tertiary", "displayName": "Exchange Zone Yellow", "canonical": "#e9b21b", "tonalRamp": ["#3b2c05", "#614808", "#8c680d", "#b98a13", "#e9b21b", "#f2c95a", "#f8df9b", "#fdf4d9"] },
+      "zone-tint": { "role": "tertiary", "displayName": "Zone Tint", "canonical": "#fbf0cd", "tonalRamp": ["#3a321a", "#5e532f", "#837447", "#a99862", "#cbba80", "#e6d6a2", "#f4e5b8", "#fbf0cd"] },
+      "fault": { "role": "tertiary", "displayName": "Dropped-Baton Crimson", "canonical": "#a3122e", "tonalRamp": ["#33060f", "#560a19", "#7c0e24", "#a3122e", "#c63c55", "#de7a8b", "#efb4bf", "#f8e0e4"] },
+      "fault-tint": { "role": "tertiary", "displayName": "Fault Tint", "canonical": "#f8e0e4", "tonalRamp": ["#3a2226", "#5e3c42", "#835a61", "#a97b82", "#cb9ea5", "#e5c2c8", "#f2d4d9", "#f8e0e4"] },
+      "ink": { "role": "neutral", "displayName": "Track Ink", "canonical": "#1d2220", "tonalRamp": ["#0e1110", "#1d2220", "#353c39", "#4f5753", "#6e7671", "#959c97", "#c1c6c2", "#eceeec"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink Secondary", "canonical": "#48514d", "tonalRamp": ["#171b19", "#2a302d", "#3a423e", "#48514d", "#68716c", "#8f9792", "#bcc2be", "#e8ebe9"] },
+      "line": { "role": "neutral", "displayName": "Chalk Line", "canonical": "#d3d8d1", "tonalRamp": ["#262a25", "#41463f", "#5e645c", "#7e857b", "#a0a79d", "#bcc2b9", "#d3d8d1", "#eef0ed"] },
+      "ground": { "role": "neutral", "displayName": "Infield Ground", "canonical": "#f1f2ee", "tonalRamp": ["#2a2b28", "#474844", "#666862", "#878983", "#a8aaa4", "#c8cac4", "#e2e3df", "#f1f2ee"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff", "tonalRamp": ["#3a3a3a", "#5c5c5c", "#808080", "#a3a3a3", "#c4c4c4", "#e0e0e0", "#f3f3f3", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Barlow)", "purpose": "Bib letter; the same face sets lane-plate numerals at 22px." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "NEEDLE AI in the header bar." },
+      "headline": { "displayName": "Headline", "purpose": "Lane titles; results heading at 18px." },
+      "title": { "displayName": "Title", "purpose": "Sub-sections inside a lane, with a 12.5px regular note beside them." },
+      "body": { "displayName": "Body", "purpose": "Running text and inputs; 14.5px on mobile; Agent B answer at 17px/1.85." },
+      "label": { "displayName": "Label", "purpose": "Field labels, step names, check states, hints." },
+      "numeral": { "displayName": "Scoreboard Numeral", "purpose": "Step numbers, wallet balance, version and block columns. Numbers and marks only." },
+      "data": { "displayName": "Data", "purpose": "Hashes, addresses, identities, block height. Machine data only." }
+    },
+    "shadows": [
+      { "name": "bar-lift", "value": "0 2px 10px -4px rgba(80, 22, 10, 0.45)", "purpose": "Sticky tartan header bar over the track." },
+      { "name": "popover", "value": "0 12px 32px -8px rgba(29, 34, 32, 0.35), 0 2px 6px rgba(29, 34, 32, 0.12)", "purpose": "Wallet dropdown panel only." },
+      { "name": "pinned-bib", "value": "0 1px 2px rgba(29, 34, 32, 0.12), 0 6px 12px -6px rgba(29, 34, 32, 0.28)", "purpose": "Race bib pinned to the lane." },
+      { "name": "baton", "value": "0 3px 8px -3px rgba(29, 34, 32, 0.45)", "purpose": "Baton riding the zone line." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions and the baton." },
+      { "name": "control-state", "value": "160ms", "purpose": "Button and input border/background changes; button press 120ms." },
+      { "name": "marker-flip", "value": "240ms rotateX(90deg -> 0)", "purpose": "Check marker icon and state word flip on state change." },
+      { "name": "baton-slide", "value": "260ms left", "purpose": "Baton moves between marker positions." },
+      { "name": "baton-drop", "value": "520ms", "purpose": "On failure the baton falls ~20px and tilts to -30deg." },
+      { "name": "row-in", "value": "600ms", "purpose": "Zone-tint flash on a new results row." },
+      { "name": "spin", "value": "900ms linear infinite", "purpose": "Busy button icon, running check icon, thinking indicator." },
+      { "name": "reduced-motion", "value": "1ms, 1 iteration", "purpose": "prefers-reduced-motion collapses all animation and transition." }
+    ],
+    "breakpoints": [
+      { "name": "compact-steps", "value": "1420px" },
+      { "name": "two-row-bar", "value": "1160px" },
+      { "name": "stacked-lanes", "value": "1100px" },
+      { "name": "mobile", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Paper button with an ink border; every action that is not the next script step.",
+      "html": "<button class=\"ds-btn\">撤銷授權</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); font: 500 14.5px/1 var(--font-ui); cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out); } .ds-btn:hover { background: #e8eae5; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; } .ds-btn:disabled { cursor: not-allowed; border-color: var(--line); color: #7d8580; background: transparent; }"
+    },
+    {
+      "name": "Next-Step Button",
+      "kind": "button",
+      "refersTo": "button-next",
+      "description": "The single button for the next demo step; the only element with the action colour.",
+      "html": "<button class=\"ds-btn-next\">還原密文</button>",
+      "css": ".ds-btn-next { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--tartan); border-radius: 6px; background: var(--tartan); color: var(--on-tartan); font: 700 14.5px/1 var(--font-ui); cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out); } .ds-btn-next:hover { background: var(--tartan-deep); border-color: var(--tartan-deep); } .ds-btn-next:active { transform: translateY(1px); } .ds-btn-next:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Paper field with a chalk border that turns ink on focus.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"我們做到哪裡？\">",
+      "css": ".ds-input { width: 100%; min-height: 40px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: 14.5px/1.7 var(--font-ui); caret-color: var(--tartan); transition: border-color 160ms var(--ease-out); } .ds-input:hover { border-color: #aab1a9; } .ds-input:focus { outline: none; border-color: var(--ink); }"
+    },
+    {
+      "name": "Step Bar",
+      "kind": "nav",
+      "refersTo": "step-current",
+      "description": "Demo-script steps on the tartan bar: done, current, upcoming.",
+      "html": "<ol class=\"ds-steps\"><li data-state=\"done\"><span class=\"ds-num\"><svg viewBox=\"0 0 20 20\" width=\"15\" height=\"15\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>B 接手</li><li data-state=\"current\"><span class=\"ds-num\">5</span>竄改測試</li><li><span class=\"ds-num\">6</span>撤權</li></ol>",
+      "css": ".ds-steps { display: flex; gap: 4px; margin: 0; padding: 10px 16px; list-style: none; background: var(--tartan); } .ds-steps li { display: flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 4px; font: 13.5px var(--font-ui); color: var(--on-tartan-2); white-space: nowrap; } .ds-num { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid currentColor; border-radius: 50%; font: 600 15px/1 var(--font-board); } .ds-steps li[data-state=done] .ds-num { background: var(--on-tartan-2); border-color: var(--on-tartan-2); color: var(--tartan); } .ds-steps li[data-state=current] { background: var(--paper); color: var(--tartan-deep); font-weight: 700; } .ds-steps li[data-state=current] .ds-num { background: var(--tartan); border-color: var(--tartan); color: var(--on-tartan); }"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Round state pills in the control rows: neutral, granted, tampered.",
+      "html": "<span class=\"ds-pill\">未授權</span> <span class=\"ds-pill ds-pill-on\"><svg viewBox=\"0 0 20 20\" width=\"14\" height=\"14\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>已授權</span> <span class=\"ds-pill ds-pill-bad\"><svg viewBox=\"0 0 20 20\" width=\"14\" height=\"14\"><path d=\"M10 3.2 17.6 16.5H2.4Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/><path d=\"M10 8.2v3.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>已被竄改</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font: 500 13px var(--font-ui); background: var(--ground); color: var(--ink-2); } .ds-pill-on { background: var(--grass-tint); color: var(--grass); } .ds-pill-bad { background: var(--fault-tint); color: var(--fault); }"
+    },
+    {
+      "name": "Race Bib",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Agent badge: tight paper bib with a flush tartan band, pins, slight tilt and the pinned shadow.",
+      "html": "<div class=\"ds-bib\"><span class=\"ds-bib-band\">NEEDLE</span><span class=\"ds-bib-letter\">A</span></div>",
+      "css": ".ds-bib { display: grid; grid-template-rows: 15px 1fr; width: 60px; height: 68px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper); text-align: center; overflow: hidden; box-shadow: 0 1px 2px rgba(29, 34, 32, 0.12), 0 6px 12px -6px rgba(29, 34, 32, 0.28); transform: rotate(-2deg); } .ds-bib-band { background: var(--tartan); color: var(--on-tartan); font: 600 9.5px/15px var(--font-board); letter-spacing: 0.16em; } .ds-bib-letter { display: grid; place-items: center; font: 700 38px/1 var(--font-board); color: var(--ink); }"
+    },
+    {
+      "name": "Lane Plate",
+      "kind": "custom",
+      "refersTo": "lane-plate",
+      "description": "Painted lane-number plate in the top right of each agent lane.",
+      "html": "<span class=\"ds-lane-no\">第<b>3</b>道</span>",
+      "css": ".ds-lane-no { display: inline-flex; align-items: baseline; gap: 3px; padding: 5px 9px 4px; border-radius: 3px; background: var(--tartan); color: var(--on-tartan); font: 500 12px var(--font-ui); } .ds-lane-no b { font: 700 22px/0.9 var(--font-board); }"
+    },
+    {
+      "name": "Check Markers",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Exchange-zone check markers in their four states: 待驗, 驗證中, 通過, 失敗 (hatched).",
+      "html": "<ol class=\"ds-markers\"><li class=\"ds-marker\" data-state=\"pass\"><span class=\"ds-m-icon\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\"><path d=\"M4.5 10.5l3.5 3.5 7.5-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-m-label\">密文</span><span class=\"ds-m-state\">通過</span></li><li class=\"ds-marker\" data-state=\"running\"><span class=\"ds-m-icon\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\"><path d=\"M10 3a7 7 0 1 1-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg></span><span class=\"ds-m-label\">版本</span><span class=\"ds-m-state\">驗證中</span></li><li class=\"ds-marker\" data-state=\"fail\"><span class=\"ds-m-icon\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\"><path d=\"M5.5 5.5l9 9M14.5 5.5l-9 9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg></span><span class=\"ds-m-label\">雜湊</span><span class=\"ds-m-state\">失敗</span></li><li class=\"ds-marker\" data-state=\"idle\" data-skipped><span class=\"ds-m-icon\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\"><circle cx=\"10\" cy=\"10\" r=\"3\" fill=\"currentColor\"/></svg></span><span class=\"ds-m-label\">解密</span><span class=\"ds-m-state\">待驗</span></li></ol>",
+      "css": ".ds-markers { display: grid; grid-template-columns: repeat(4, 84px); margin: 0; padding: 16px 0 0; list-style: none; border-top: 3px solid var(--zone); } .ds-marker { display: grid; justify-items: center; gap: 4px; padding: 8px 2px 10px; border-radius: 4px; text-align: center; font-family: var(--font-ui); } .ds-m-icon { display: grid; place-items: center; width: 30px; height: 30px; border: 1.5px solid var(--line); border-radius: 50%; background: var(--paper); color: #8b938e; } .ds-m-label { font-size: 15px; font-weight: 700; line-height: 1.2; color: var(--ink); } .ds-m-state { font-size: 12.5px; color: var(--ink-2); } .ds-marker[data-state=running] .ds-m-icon { border-color: var(--zone); background: var(--zone-tint); color: var(--ink); } .ds-marker[data-state=running] .ds-m-icon svg { animation: ds-spin 900ms linear infinite; } .ds-marker[data-state=pass] .ds-m-icon { border-color: var(--grass); background: var(--grass); color: var(--paper); } .ds-marker[data-state=pass] .ds-m-state { color: var(--grass); font-weight: 500; } .ds-marker[data-state=fail] { background: repeating-linear-gradient(135deg, var(--fault-tint) 0 6px, transparent 6px 12px); } .ds-marker[data-state=fail] .ds-m-icon { border-color: var(--fault); background: var(--fault); color: var(--paper); } .ds-marker[data-state=fail] .ds-m-state { color: var(--fault); font-weight: 700; } .ds-marker[data-skipped] { opacity: 0.45; } @keyframes ds-spin { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .ds-marker svg { animation: none !important; } }"
+    },
+    {
+      "name": "Baton",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Version baton: yellow at rest, grass when handed over, hatched crimson and tilted when dropped.",
+      "html": "<span class=\"ds-baton\">V1</span> <span class=\"ds-baton ds-baton-handed\">V1</span> <span class=\"ds-baton ds-baton-dropped\">V1</span>",
+      "css": ".ds-baton { display: inline-grid; place-items: center; width: 58px; height: 24px; margin-right: 12px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--zone); color: var(--ink); font: 700 14px/1 var(--font-board); letter-spacing: 0.04em; box-shadow: 0 3px 8px -3px rgba(29, 34, 32, 0.45); transition: transform 260ms var(--ease-out); } .ds-baton-handed { background: var(--grass); border-color: var(--grass); color: var(--on-tartan); } .ds-baton-dropped { background: repeating-linear-gradient(135deg, var(--fault-tint) 0 5px, #fff 5px 10px); border-color: var(--fault); color: var(--fault); transform: translateY(18px) rotate(-30deg); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Exchange Zone",
+    "overview": "接力交接區。Memory is the baton; it passes from one agent's lane to the next only after six checks clear inside the zone. The whole screen is a track seen from above: a Tartan Track Red shell, lanes whose painted lines are the real layout grid, a yellow-bounded exchange zone in the middle, and a results table at the bottom that reads like an official result sheet.\n\nThe equipment is meant to read clearly, like competition equipment: defined 1.5px borders, flat surfaces, condensed scoreboard numerals, signage-grade plates. Colour carries meaning, not decoration. Green means passed, yellow marks the zone and checks in progress, crimson with diagonal hatching means failed, and the shell red marks structure plus the one button that is the next legal move. The ground is light. The direction rejects both the dark neon crypto dashboard and the grey card SaaS look.\n\nDensity is that of an operator console seen by an audience: three lanes side by side at desktop, every check visible at once, nothing hidden behind tabs.",
+    "keyCharacteristics": [
+      "Tartan red shell; painted lane lines double as the column grid.",
+      "Six fixed check markers; only their state flips.",
+      "Exactly four check states, each shown with an icon plus text, never colour alone.",
+      "Action colour reserved for the single next step.",
+      "Race-bib agent badges and painted lane-number plates.",
+      "Barlow Condensed for scoreboard numerals only; JetBrains Mono for data only."
+    ],
+    "rules": [
+      { "name": "The One Next Step Rule", "body": "Only the button for the next demo step carries the action colour (tartan fill, white bold text). Every other button is paper with an ink border. Move the colour when the script advances; never show two at once.", "section": "colors" },
+      { "name": "The Signal Trio Rule", "body": "Green means passed, yellow means the zone or checks in progress, crimson plus hatching means failed. Don't use these three colours decoratively.", "section": "colors" },
+      { "name": "The Not Colour Alone Rule", "body": "Every state carries an icon and a word (通過, 失敗, 已授權, 已被竄改) alongside its colour; fail also adds the diagonal hatch.", "section": "colors" },
+      { "name": "The Scoreboard Face Rule", "body": "Barlow Condensed is only for numbers and marks: wordmark, bib, lane numbers, step numbers, balance, table numerals. It never sets Chinese UI text or sentences.", "section": "typography" },
+      { "name": "The Mono Is Data Rule", "body": "JetBrains Mono is only for hashes, addresses, identities, and block numbers. Never for labels or headings.", "section": "typography" },
+      { "name": "The Equipment Only Rule", "body": "Shadows belong to physical objects (bar, panel, bib, baton). Never put a shadow on a lane, a section, a button, a pill, or the table.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep the shell in Tartan Track Red and draw lane divisions as 2px tartan lines that are the real column grid.",
+      "**Do** give the action colour to exactly one button: the next step in the script.",
+      "**Do** show every check state with an icon plus a word, and hatch failures diagonally.",
+      "**Do** keep the six markers in fixed positions and flip only their state.",
+      "**Do** use Barlow Condensed for numerals and marks, Noto Sans TC for UI text, JetBrains Mono for data only.",
+      "**Do** keep surfaces flat; reserve shadows for the bar, wallet panel, bibs, and baton."
+    ],
+    "donts": [
+      "**Don't** build a dark neon crypto dashboard or a grey card SaaS layout.",
+      "**Don't** add a fifth check state or rely on colour alone to tell states apart.",
+      "**Don't** use green, yellow, or crimson for decoration; they are the pass, zone/in-progress, and fail signals.",
+      "**Don't** give a second button the tartan fill at the same time as the next step.",
+      "**Don't** put shadows on lanes, sections, buttons, or pills."
+    ]
+  }
+}
