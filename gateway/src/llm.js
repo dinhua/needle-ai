@@ -1,6 +1,6 @@
 // 模型轉接：每個 Agent 背後接哪一家的模型。
 //   codex   用電腦上的 Codex（以 ChatGPT 帳號登入，例如 Plus），不需要 API 金鑰
-//   gemini / groq / openai   OpenAI 相容的 chat/completions API，需要金鑰
+//   gemini / grok / groq / openai   OpenAI 相容的 chat/completions API，需要金鑰
 // 金鑰只從 gateway/.env 讀，不會回傳給前端。
 import { execFile, spawn } from "node:child_process";
 import fs from "node:fs";
@@ -17,6 +17,17 @@ export const PROVIDERS = Object.freeze({
     keyEnv: "GEMINI_API_KEY",
     modelEnv: "GEMINI_MODEL",
     defaultModel: "gemini-3.1-flash-lite",
+  },
+  grok: {
+    label: "Grok",
+    company: "xAI",
+    via: "Grok API",
+    baseUrl: "https://api.x.ai/v1",
+    keyEnv: "XAI_API_KEY",
+    modelEnv: "XAI_MODEL",
+    defaultModel: "grok-4.7",
+    // grok-4.7 預設會想很久（high）；Demo 要快，預設 low（這個模型不能完全關掉思考）
+    extraBody: (env) => ({ reasoning_effort: env.XAI_REASONING_EFFORT || "low" }),
   },
   groq: {
     label: "Groq",
@@ -88,6 +99,7 @@ export function createModelClient(resolved, { env = process.env, fetchImpl = fet
             { role: "user", content: user },
           ],
           ...(schema ? { response_format: { type: "json_object" } } : {}),
+          ...(spec.extraBody ? spec.extraBody(env) : {}),
         }),
         signal: AbortSignal.timeout(timeoutMs),
       }).catch((error) => {
@@ -97,7 +109,11 @@ export function createModelClient(resolved, { env = process.env, fetchImpl = fet
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const detail = body?.error?.message || body?.[0]?.error?.message || `HTTP ${res.status}`;
+        // OpenAI／Gemini 是 { error: { message } }；xAI 是 { code, error: "文字" }
+        const raw = body?.error?.message || body?.[0]?.error?.message || (typeof body?.error === "string" ? body.error : null);
+        const detail = /credits|spending limit/i.test(raw || "")
+          ? `帳戶沒有 API 額度或已達每月上限，請到供應商後台儲值或提高上限（${raw}）`
+          : raw || `HTTP ${res.status}`;
         throw new ModelError(`${spec.label} 回應錯誤：${detail}`, { status: res.status === 429 ? 429 : 502 });
       }
       const text = body?.choices?.[0]?.message?.content;

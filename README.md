@@ -92,7 +92,7 @@ npm start       # 打開 http://localhost:3000
 測試：
 
 ```powershell
-cd gateway;   npm test   # 34 個單元／API 測試（不連網）
+cd gateway;   npm test   # 38 個單元／API 測試（不連網）
 cd contracts; npm test   # 17 個合約測試
 ```
 

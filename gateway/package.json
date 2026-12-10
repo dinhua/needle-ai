@@ -10,8 +10,10 @@
   "scripts": {
     "setup": "node scripts/setup.js",
     "start": "node src/server.js",
+    "start:grok": "node src/server.js --agent-b=grok",
     "test": "node --test",
-    "e2e": "node scripts/e2e-testnet.js"
+    "e2e": "node scripts/e2e-testnet.js",
+    "e2e:grok": "node scripts/e2e-testnet.js --agent-b=grok --with-answer"
   },
   "dependencies": {
     "dotenv": "^16.6.1",

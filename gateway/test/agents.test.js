@@ -71,6 +71,53 @@ describe("OpenAI 相容 API 轉接", () => {
     assert.equal(JSON.parse(sent.init.body).model, "gemini-x");
   });
 
+  it("Grok：打 xAI 的 chat/completions，預設 grok-4.7、思考程度 low", async () => {
+    assert.match(resolveModel("grok", {}).fallback, /Grok 尚未設定金鑰/);
+    let sent;
+    const fetchImpl = async (url, init) => {
+      sent = { url, init };
+      return new Response(JSON.stringify({ model: "grok-4.7", choices: [{ message: { content: '{"ok":true}' } }] }));
+    };
+    const env = { XAI_API_KEY: "xai-secret" };
+    const resolved = resolveModel("grok", env);
+    assert.deepEqual([resolved.provider, resolved.label, resolved.company, resolved.model], ["grok", "Grok", "xAI", "grok-4.7"]);
+    const out = await createModelClient(resolved, { env, fetchImpl }).complete({ system: "s", user: "u", schema: {} });
+    assert.equal(out.text, '{"ok":true}');
+    assert.equal(sent.url, "https://api.x.ai/v1/chat/completions");
+    assert.equal(sent.init.headers.Authorization, "Bearer xai-secret");
+    const body = JSON.parse(sent.init.body);
+    assert.equal(body.reasoning_effort, "low");
+    assert.deepEqual(body.response_format, { type: "json_object" });
+
+    const env2 = { XAI_API_KEY: "k", XAI_MODEL: "grok-x", XAI_REASONING_EFFORT: "medium" };
+    await createModelClient(resolveModel("grok", env2), { env: env2, fetchImpl }).complete({ system: "s", user: "u" });
+    assert.deepEqual([JSON.parse(sent.init.body).model, JSON.parse(sent.init.body).reasoning_effort], ["grok-x", "medium"]);
+  });
+
+  it("Grok 帳戶沒額度（403，error 是文字）→ 錯誤訊息講清楚原因", async () => {
+    const env = { XAI_API_KEY: "k" };
+    const fetchImpl = async () =>
+      new Response(JSON.stringify({ code: "permission-denied", error: "Your team has either used all available credits or reached its monthly spending limit." }), { status: 403 });
+    await assert.rejects(createModelClient(resolveModel("grok", env), { env, fetchImpl }).complete({ system: "s", user: "u" }), (e) => {
+      assert.match(e.message, /Grok 回應錯誤：帳戶沒有 API 額度/);
+      return e instanceof ModelError;
+    });
+  });
+
+  it("其他供應商不會多送 reasoning_effort", async () => {
+    let body;
+    const fetchImpl = async (_url, init) => ((body = JSON.parse(init.body)), new Response(JSON.stringify({ choices: [{ message: { content: "x" } }] })));
+    const env = { GEMINI_API_KEY: "k" };
+    await createModelClient(resolveModel("gemini", env), { env, fetchImpl }).complete({ system: "s", user: "u" });
+    assert.equal("reasoning_effort" in body, false);
+  });
+
+  it("啟動參數 --agent-b=grok 會被讀到", async () => {
+    const { cliArg } = await import("../src/config.js");
+    assert.equal(cliArg("agent-b", ["node", "server.js", "--agent-b=grok"]), "grok");
+    assert.equal(cliArg("agent-b", ["node", "server.js"]), null);
+  });
+
   it("額度用完（429）回 ModelError 並保留 429", async () => {
     const env = { GROQ_API_KEY: "k" };
     const fetchImpl = async () => new Response(JSON.stringify({ error: { message: "rate limit" } }), { status: 429 });

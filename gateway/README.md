@@ -9,7 +9,7 @@
 npm install
 npm run setup   # 第一次：建立 .env 並產生記憶加密金鑰
 npm start       # http://localhost:3000（Demo 畫面）
-npm test        # 34 個單元／API 測試（不連網）
+npm test        # 38 個單元／API 測試（不連網）
 npm run e2e     # 在 ME Network 測試網跑完整流程（用 contracts/.env 的測試錢包）
 ```
 
@@ -36,7 +36,22 @@ npm run e2e     # 在 ME Network 測試網跑完整流程（用 contracts/.env �
 | `AGENT_A_PROVIDER` | `codex` | 用電腦上的 Codex，以 ChatGPT 帳號（例如 Plus）登入，不需要 API 金鑰 |
 | `AGENT_B_PROVIDER` | `gemini` | 需要 `GEMINI_API_KEY`；沒填時暫用 ChatGPT，畫面會標示「Gemini 尚未設定金鑰」。模型預設 `gemini-3.1-flash-lite`（固定版本，約 1 秒）；別名 `gemini-flash-latest` 尖峰時常忙碌，不建議 Demo 用 |
 
-也可以用 `groq`、`openai`（各自需要金鑰）。Codex 只用來回答文字：執行指令、瀏覽器、外掛等工具都關閉，在空資料夾的唯讀沙箱執行，不讀使用者的 Codex 設定，也不留對話紀錄。
+也可以用 `grok`、`groq`、`openai`（各自需要金鑰）。
+
+### Grok 版本
+
+讓 xAI 的 Grok 當接手者：在 `.env` 填 `XAI_API_KEY`（到 [console.x.ai](https://console.x.ai) 申請），然後
+
+```powershell
+npm run start:grok   # Agent A = ChatGPT，Agent B = Grok（不用改 .env 的 AGENT_B_PROVIDER）
+npm run e2e:grok     # 在測試網跑完整流程，並請 Grok 在授權後接手回答；竄改、撤權後確認不會呼叫模型
+```
+
+2026-12-10 實測：`npm run e2e:grok` 13 項全部通過，Grok（grok-4.7）讀交接後約 4 秒回答進度；竄改擋在「雜湊」（409）、撤權擋在「授權」（403），兩次都沒有呼叫模型。
+
+- 模型預設 `grok-4.7`（`XAI_MODEL` 可改）。它一定會先思考，預設把思考程度設為 `low` 讓回答快一點（`XAI_REASONING_EFFORT` 可改成 `medium`、`high`）。
+- 沒填金鑰時跟 Gemini 一樣暫用 ChatGPT，畫面會標示「Grok 尚未設定金鑰」。
+- 也可以在 `.env` 直接設 `AGENT_B_PROVIDER=grok`，或用 `npm start -- --agent-a=grok` 讓 Grok 當記錄者。Codex 只用來回答文字：執行指令、瀏覽器、外掛等工具都關閉，在空資料夾的唯讀沙箱執行，不讀使用者的 Codex 設定，也不留對話紀錄。
 
 | 方法 | 路徑 | 用途 |
 | --- | --- | --- |

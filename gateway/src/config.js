@@ -15,6 +15,12 @@ function readRegistryAddress() {
   return null;
 }
 
+/** 讀啟動參數 --name=value（例如 --agent-b=grok）；沒有就回傳 null。 */
+export function cliArg(name, argv = process.argv) {
+  const hit = argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.slice(name.length + 3) || null : null;
+}
+
 export function loadConfig() {
   const port = Number(process.env.PORT || 3000);
   return {
@@ -28,10 +34,11 @@ export function loadConfig() {
     dataDir: path.resolve(ROOT, process.env.DATA_DIR || "data"),
     demoMode: process.env.DEMO_MODE !== "false",
     defaultLabel: process.env.IDENTITY_LABEL || "needle:main",
-    // 兩個 Agent 背後的模型：codex（ChatGPT 帳號）、gemini、groq、openai
+    // 兩個 Agent 背後的模型：codex（ChatGPT 帳號）、gemini、grok、groq、openai
+    // 啟動參數優先於 .env，例如 npm run start:grok（= --agent-b=grok）
     agentProviders: {
-      "agent-a": process.env.AGENT_A_PROVIDER || "codex",
-      "agent-b": process.env.AGENT_B_PROVIDER || "gemini",
+      "agent-a": cliArg("agent-a") || process.env.AGENT_A_PROVIDER || "codex",
+      "agent-b": cliArg("agent-b") || process.env.AGENT_B_PROVIDER || "gemini",
     },
   };
 }

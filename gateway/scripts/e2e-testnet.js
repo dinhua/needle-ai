@@ -26,6 +26,9 @@ const HANDOFF = {
   decisions: [{ decision: "記憶只做一份任務交接", reason: "截止前只求 Demo 能跑" }],
 };
 
+// --with-answer：每次讀取之後也請 Agent B 的模型回答（會用到模型額度），例如 npm run e2e:grok
+const WITH_ANSWER = process.argv.includes("--with-answer");
+
 const { server, url } = await startServer(loadConfig(), { port: 0 });
 const results = [];
 let failed = false;
@@ -52,6 +55,7 @@ try {
     return receipt;
   };
   const read = () => api("POST", "/api/memory/read", { identityId, agent: "agent-b" });
+  const ask = () => api("POST", "/api/agent/answer", { identityId, question: "我們做到哪裡？" });
 
   const config = (await api("GET", "/api/config")).body;
   const provider = new JsonRpcProvider(`${url}/rpc`, config.chainId, { staticNetwork: true });
@@ -79,15 +83,24 @@ try {
   const ok = await read();
   expect("授權後 Agent B 讀取", ok.status, 200, `下一步：${ok.body.handoff?.next_action}`);
   expect("讀回的內容與 Agent A 寫入的一致", ok.body.handoff?.next_action, HANDOFF.next_action);
+  if (WITH_ANSWER) {
+    const m = config.agents["agent-b"].model;
+    const a = await ask();
+    expect(`授權後 Agent B（${m.label}）接手回答`, a.status, 200, `${a.body.model?.model ?? ""} · ${((a.body.ms ?? 0) / 1000).toFixed(1)} 秒`);
+    if (m.fallback) console.log(`   ⚠ ${m.fallback}`);
+    console.log(`   問：${a.body.question}\n   答：${a.body.answer ?? a.body.message}`);
+  }
 
   await api("POST", "/api/demo/tamper", { identityId });
   const tampered = await read();
   expect("竄改鏈下密文後讀取", tampered.status, 409, tampered.body.code);
+  if (WITH_ANSWER) expect("竄改後 Agent B 回答（應被擋下，不呼叫模型）", (await ask()).status, 409);
   await api("POST", "/api/demo/restore", { identityId });
   expect("還原密文後讀取", (await read()).status, 200);
 
   await send("錢包撤銷 Agent B 讀取", registry.revokeAccess(identityId, config.agents["agent-b"].address, 1));
   expect("撤權後 Agent B 讀取", (await read()).status, 403);
+  if (WITH_ANSWER) expect("撤權後 Agent B 回答（應被擋下，不呼叫模型）", (await ask()).status, 403);
 
   const state = (await api("GET", `/api/state/${identityId}`)).body;
   expect("控制台狀態：鏈上版本", state.version, 1);
