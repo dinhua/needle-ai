@@ -1,5 +1,34 @@
 # NEEDLE AI — 跨 Agent 可驗證記憶接力
 
+## Built with Grok (English)
+
+**NEEDLE AI lets one AI agent pick up exactly where another one left off — and proves the handoff wasn't tampered with.**
+Agent A (ChatGPT) turns a conversation into a structured task handoff (goal, done, next step, blockers, decisions). The handoff is encrypted off-chain, and its hash commitment plus "which agent may read it" are recorded on the **ME Network** testnet. Before any agent gets the memory, the Gateway runs six checks against on-chain state: agent identity, on-chain authorization, on-chain version, ciphertext present, hash matches the commitment, and decryption.
+
+**On this branch, Grok is the agent that takes over.** Grok (`grok-4.7` via the xAI API) has never seen the original conversation. It receives the verified handoff and answers "Where are we?" with the real progress and next step. Memory belongs to the user, not to any one model, so switching agents doesn't mean starting over.
+
+```powershell
+cd gateway
+npm install
+npm run setup          # creates .env and the memory encryption key; then add XAI_API_KEY to .env
+npm run start:grok     # http://localhost:3000 — Agent A = ChatGPT, Agent B = Grok
+npm run e2e:grok       # full flow on ME Network testnet (uses the test wallet in contracts/.env), with Grok answering after authorization
+```
+
+**Tested on 2026-12-10 (`npm run e2e:grok`): 13/13 checks passed, with real ME Network testnet transactions.**
+
+| Step | Result | Testnet transaction |
+| --- | --- | --- |
+| Commit handoff V1 (`commitVersion`) | block 5774645 | [view](https://www.explorer-testnet.me/zh-TW/transactions/2B125D37316ABBA1622012BE07D3094A0315549BBFC44B810791FEF594BA70B0?netType=hub) |
+| Authorize Agent B (`grantAccess`) | block 5774647 | [view](https://www.explorer-testnet.me/zh-TW/transactions/5BB4793B9AAC6F01DE4F981216116FBDA871E1239131D6B3817D778D55353662?netType=hub) |
+| Grok takes over and answers | 200, about 4 s, `grok-4.7` | — |
+| Tamper with the ciphertext, ask again | blocked at the hash check (409); Grok is never called | — |
+| Revoke access (`revokeAccess`), ask again | blocked at authorization (403); Grok is never called | [view](https://www.explorer-testnet.me/zh-TW/transactions/5F94BB29BE085CAFC19DC302269FEC3880E91C60A25F4EDACC86787768611F6F?netType=hub) |
+
+The Grok integration lives in [`gateway/src/llm.js`](gateway/src/llm.js): an OpenAI-compatible call to `https://api.x.ai/v1/chat/completions`, with `reasoning_effort: "low"` for fast answers. Details are in [`gateway/README.md`](gateway/README.md#grok-版本). The API key stays in `gateway/.env` and is never sent to the browser.
+
+---
+
 讓另一個 AI Agent 直接接手前一個 Agent 的工作，使用者不用再解釋一遍。
 交接內容加密存在鏈下；**ME Network** 記錄每個版本的承諾（雜湊）和「哪個 Agent 可以讀」。
 Gateway 交出記憶前，會依鏈上狀態逐項驗證，任何一項沒過就拒絕。
